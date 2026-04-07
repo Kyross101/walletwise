@@ -1,0 +1,60 @@
+/* ── BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'Sora', sans-serif; }
+.num { font-family: 'JetBrains Mono', monospace; }
+
+/* Scrollbar */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: #050d1f; }
+::-webkit-scrollbar-thumb  { background: #162d5e; border-radius: 99px; }
+
+/* Sidebar active */
+.nav-item { border-left: 2px solid transparent; transition: all .18s; }
+.nav-item:hover  { background: rgba(59,130,246,.06); border-left-color: rgba(59,130,246,.3); color: #fff; }
+.nav-active      { background: rgba(59,130,246,.12); border-left-color: #3b82f6; color: #60a5fa !important; }
+
+/* Grid dots bg */
+.dots-bg {
+  background-image: radial-gradient(rgba(59,130,246,.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Summary card shimmer border */
+.summary-card { position: relative; border-radius: 18px; overflow: hidden; }
+.summary-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+  -webkit-mask-blur: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* TX row hover */
+.tx-row td { transition: background .12s; }
+.tx-row:hover td { background: rgba(59,130,246,.04); }
+
+/* Progress bar */
+.bar-fill { transition: width 1.3s cubic-bezier(.22,1,.36,1); }
+
+/* Modal backdrop */
+.backdrop { -webkit-backdrop-filter-blur: blur(10px); background: rgba(5,13,31,.8); }
+
+/* Input / Select */
+input, select {
+  background: #0a1628;
+  border: 1.5px solid rgba(59,130,246,.18);
+  border-radius: 12px;
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-size: 13.5px;
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s;
+}
+input::placeholder { color: #334155; }
+input:focus, select:focus { border-color: rgba(59,130,246,.55); }
+select option { background: #0a1628; }
